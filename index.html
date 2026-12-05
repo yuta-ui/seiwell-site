@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seiwell｜生成AIの導入と、新規開拓の仕組みづくり</title>
+<meta name="description" content="Seiwellは、生成AIの業務導入と、BtoB企業の新規開拓の仕組みづくりを支援するコンサルティングです。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://seiwell.jp/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Seiwell｜生成AIの導入と、新規開拓の仕組みづくり">
+<meta property="og:description" content="生成AIの業務導入と、BtoB企業の新規開拓の仕組みづくりを支援するコンサルティング。">
+<meta property="og:url" content="https://seiwell.jp/">
+<meta property="og:image" content="https://seiwell.jp/ogp.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#13233A; --water:#2F6F8F; --mist:#DCE8EE; --paper:#F6F4EF;
+    --gold:#B8913A; --line:#D9D4C7; --text:#22262B; --sub:#5A6270;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans JP",sans-serif;color:var(--text);background:var(--paper);font-size:16px;line-height:1.9}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(246,244,239,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo span{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+  .nav a{text-decoration:none;color:var(--ink)}
+  .nav .cta{background:var(--ink);color:#fff;padding:8px 18px;border-radius:999px}
+  @media(max-width:760px){.nav ul li:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+  .hero .wrap{padding:112px 24px 104px;position:relative;z-index:1}
+  .eyebrow{font-family:"Cormorant Garamond",serif;letter-spacing:.2em;font-size:15px;color:#A9C7D6;text-transform:uppercase}
+  .hero h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.45;margin:18px 0 22px}
+  .hero p{max-width:600px;color:#D6E2E8;font-size:17px}
+  .hero .btns{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;padding:13px 26px;border-radius:999px;font-weight:500;font-size:15px}
+  .btn.primary{background:#fff;color:var(--ink)}
+  .btn.ghost{border:1px solid #6E8FA3;color:#fff}
+  .ripple{position:absolute;right:-140px;top:50%;transform:translateY(-50%);width:620px;height:620px;opacity:.35}
+
+  /* sections */
+  section{padding:96px 0}
+  .label{font-family:"Cormorant Garamond",serif;letter-spacing:.18em;color:var(--water);font-size:15px;text-transform:uppercase}
+  h2{font-family:"Shippori Mincho",serif;font-size:clamp(26px,3.4vw,34px);color:var(--ink);line-height:1.5;margin:8px 0 18px}
+  .lead{color:var(--sub);max-width:680px}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 28px;display:flex;flex-direction:column}
+  .card .num{font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--gold);line-height:1}
+  .card h3{font-size:19px;color:var(--ink);margin:14px 0 10px;line-height:1.5}
+  .card p{font-size:15px;color:var(--sub)}
+  .card ul{margin:16px 0 0 1.1em;font-size:14.5px;color:var(--text)}
+  .card .tag{margin-top:auto;padding-top:18px;font-size:13px;color:var(--water);font-weight:500}
+
+  /* process */
+  .process{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px;counter-reset:s}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  .step{border-top:2px solid var(--ink);padding-top:16px}
+  .step b{display:block;font-size:13px;color:var(--water);letter-spacing:.1em}
+  .step h4{font-size:17px;color:var(--ink);margin:6px 0 6px}
+  .step p{font-size:14.5px;color:var(--sub)}
+
+  /* pricing */
+  table{width:100%;border-collapse:collapse;margin-top:36px;background:#fff;border-radius:12px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--ink);color:#fff;font-weight:500;font-size:14px}
+  td.price{white-space:nowrap;font-weight:700;color:var(--ink)}
+  td.price.quote{font-weight:500;font-size:14px;color:var(--sub);line-height:1.6}
+  .note{font-size:13px;color:var(--sub);margin-top:12px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+  .origin{background:var(--mist);border-radius:14px;padding:32px}
+  .origin .kanji{font-family:"Shippori Mincho",serif;font-size:44px;color:var(--ink);line-height:1.2}
+  .origin .kanji small{font-family:"Cormorant Garamond",serif;font-size:22px;color:var(--water);margin-left:8px}
+  .profile h3{font-size:20px;color:var(--ink)}
+  .profile .role{font-size:14px;color:var(--water);margin-bottom:14px}
+  .profile p{font-size:15px;color:var(--sub)}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-top:12px}
+  summary{cursor:pointer;font-weight:500;color:var(--ink)}
+  details p{margin-top:10px;color:var(--sub);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--ink);color:#fff;text-align:center}
+  .contact h2{color:#fff}
+  .contact p{color:#D6E2E8}
+  .contact .btn{margin-top:28px}
+
+  footer{background:#0D1829;color:#8FA3B3;font-size:13px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">
+      <svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="#13233A" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="11.5" fill="none" stroke="#2F6F8F" stroke-width="1.6"/>
+        <circle cx="20" cy="20" r="5" fill="#B8913A"/>
+      </svg>
+      <span>Seiwell</span>
+    </a>
+    <ul>
+      <li><a href="#services">サービス</a></li>
+      <li><a href="#process">進め方</a></li>
+      <li><a href="#pricing">料金</a></li>
+      <li><a href="#about">私たちについて</a></li>
+      <li><a class="cta" href="#contact">無料相談</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="hero">
+  <svg class="ripple" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#5E8FA8" stroke-width="1.2">
+      <circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="80"/>
+      <circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="160"/>
+      <circle cx="200" cy="200" r="198"/>
+    </g>
+    <circle cx="200" cy="200" r="14" fill="#B8913A"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow">AI × Business Development</div>
+    <h1>AIで、商談が<br>湧き出る仕組みを。</h1>
+    <p>Seiwellは、生成AIの業務導入と、BtoB企業の新規開拓の仕組みづくりを支援するコンサルティングです。研修で終わらせず、現場で使われ、成果が出るところまで伴走します。</p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">30分の無料相談</a>
+      <a class="btn ghost" href="#services">サービスを見る</a>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="label">Services</div>
+    <h2>3つのサービス</h2>
+    <p class="lead">「AIを入れたが使われていない」「新規の商談が足りない」「日本市場で最初の顧客をつくりたい」。課題に合わせて、必要なところから始められます。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">01</div>
+        <h3>生成AIの導入支援・研修</h3>
+        <p>営業・企画・管理部門で、明日から使える生成AIの使い方を身につけていただきます。</p>
+        <ul>
+          <li>半日〜1日の実践研修</li>
+          <li>業務別のプロンプト集</li>
+          <li>社内の利用ルールの整備</li>
+        </ul>
+        <div class="tag">まずはここから</div>
+      </div>
+      <div class="card">
+        <div class="num">02</div>
+        <h3>新規開拓の仕組み化</h3>
+        <p>ターゲット選定からアプローチまでをAIで仕組みにし、属人的な営業から抜け出します。</p>
+        <ul>
+          <li>ターゲットリストの自動作成</li>
+          <li>アプローチ文面の型づくり</li>
+          <li>CRMの自動化・営業の手順書</li>
+        </ul>
+        <div class="tag">月額顧問で継続支援</div>
+      </div>
+      <div class="card">
+        <div class="num">03</div>
+        <h3>日本市場への進出支援</h3>
+        <p>海外企業の日本進出を、市場調査から最初の商談づくりまで支援します。英語対応。</p>
+        <ul>
+          <li>日本市場・競合の調査</li>
+          <li>ターゲット企業の選定</li>
+          <li>日本語の営業資料・初回商談</li>
+        </ul>
+        <div class="tag">English available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="label">Process</div>
+    <h2>進め方</h2>
+    <div class="steps">
+      <div class="step"><b>STEP 1</b><h4>無料相談</h4><p>30分のオンライン面談で、課題と目標をお聞きします。</p></div>
+      <div class="step"><b>STEP 2</b><h4>診断・ご提案</h4><p>今の業務・営業を見て、AIで変えられる点と進め方をご提案します。</p></div>
+      <div class="step"><b>STEP 3</b><h4>研修・構築</h4><p>研修の実施や、リスト・文面・CRMの仕組みを一緒につくります。</p></div>
+      <div class="step"><b>STEP 4</b><h4>定着・改善</h4><p>月次の振り返りで、使われ続け、成果が出る状態まで伴走します。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="label">Pricing</div>
+    <h2>料金の目安</h2>
+    <table>
+      <tr><th>メニュー</th><th>内容</th><th>料金（税別）</th></tr>
+      <tr><td>生成AI 業務活用研修</td><td>半日（3時間）・20名まで。業務別の演習つき</td><td class="price">25万円〜</td></tr>
+      <tr><td>営業のための生成AIワークショップ</td><td>1日（6時間）。自社のターゲットリスト・文面を実際に作成</td><td class="price">40万円〜</td></tr>
+      <tr><td>AI営業診断</td><td>今の営業の流れを分析し、自動化できる点をレポート</td><td class="price">30万円〜</td></tr>
+      <tr><td>新規開拓の仕組みづくり</td><td>リスト・文面・CRMの自動化を構築（2〜3か月）</td><td class="price quote">診断の結果をもとに<br>お見積り</td></tr>
+      <tr><td>月額顧問</td><td>運用と改善、月次の振り返り（6か月〜）</td><td class="price quote">月額<br>（内容に応じてお見積り）</td></tr>
+    </table>
+    <p class="note">※ 研修・診断は内容・人数によって変わります。研修は平日夕方・土曜の開催も承ります。</p>
+  </div>
+</section>
+
+<section id="about" class="process">
+  <div class="wrap about">
+    <div>
+      <div class="label">About</div>
+      <h2>社名に込めた想い</h2>
+      <div class="origin">
+        <div class="kanji">成 ＋ 井<small>Sei + well</small></div>
+        <p style="margin-top:16px;color:var(--text)">「成」は成果を出すこと。「井（well）」は、湧き出る井戸。お客さまの中に、成果と商談が湧き出つづける仕組みをつくりたい。その想いを社名にしました。</p>
+      </div>
+    </div>
+    <div class="profile">
+      <div class="label">Founder</div>
+      <h2 style="margin-bottom:10px">代表</h2>
+      <h3>成井 悠太<span style="font-size:14px;color:var(--sub);margin-left:10px">Yuta Narui</span></h3>
+      <div class="role">Seiwell 代表</div>
+      <p>外資系テクノロジー企業で、国内企業の新規開拓と事業開発に従事。日々の営業活動に生成AIを取り入れ、ターゲット選定からアプローチ、商談管理までを仕組み化してきた経験をもとに、Seiwellを立ち上げました。日本語・英語に対応します。</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="label">FAQ</div>
+    <h2>よくあるご質問</h2>
+    <details><summary>AIに詳しい社員がいなくても大丈夫ですか？</summary><p>はい。専門知識のない方を前提に、普段の業務に沿った演習で進めます。</p></details>
+    <details><summary>どのAIツールを使いますか？</summary><p>ChatGPT・Claude・Geminiなど、貴社ですでに使える環境に合わせます。ツールの選定からご相談いただけます。</p></details>
+    <details><summary>打ち合わせはオンラインですか？</summary><p>オンラインが基本です。平日夕方・土曜の打ち合わせや研修にも対応しています。</p></details>
+    <details><summary>小さな会社でも依頼できますか？</summary><p>はい。社員数名の会社から承っています。まずは無料相談でご状況をお聞かせください。</p></details>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label" style="color:#A9C7D6">Contact</div>
+    <h2>まずは30分の無料相談から</h2>
+    <p>課題が固まっていなくても大丈夫です。お気軽にご連絡ください。</p>
+    <a class="btn primary" href="mailto:info@seiwell.jp">info@seiwell.jp にメールする</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Seiwell</span>
+    <span>© 2026 Seiwell</span>
+  </div>
+</footer>
+
+</body>
+</html>
